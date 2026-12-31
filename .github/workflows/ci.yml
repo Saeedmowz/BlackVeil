@@ -1,0 +1,28 @@
+name: BlackVeil CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Test engine and HTTP API
+        run: python -m unittest discover -s tests -v
+      - name: Compile Python
+        run: python -m compileall -q blackveil
+      - name: Validate JavaScript syntax
+        run: node --check web/app.js
+      - name: Verify generated static demo
+        run: |
+          python -m scripts.build_demo
+          git diff --exit-code -- docs/index.html
+          node tests/test_demo.mjs

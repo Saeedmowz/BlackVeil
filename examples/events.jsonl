@@ -1,0 +1,2 @@
+{"id":"example-001","timestamp":"2026-12-30T15:00:00Z","kind":"auth.success","actor":"demo.user","host":"demo-gateway","source":"192.0.2.12","resource":"SSO"}
+{"id":"example-002","timestamp":"2026-12-30T15:02:00Z","kind":"network.egress","actor":"demo.user","host":"demo-gateway","source":"192.0.2.12","resource":"203.0.113.20","bytes_out":62914560,"metadata":{"environment":"synthetic"}}
